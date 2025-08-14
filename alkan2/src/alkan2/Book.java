@@ -26,21 +26,31 @@ public class Book {
     public boolean isAvailable() { return available; }
     public User getBorrower() { return borrower; }
 
-    public boolean borrow(User user) {
-        if (!available) return false;
-        this.available = false;
-        this.borrower = user;
-        user.borrowBook(this);
-        return true;
+//    public boolean borrow(User user) {
+//        if (!available) return false;
+//        this.available = false;
+//        this.borrower = user;
+//        //BorrowBook borrowedBook=new BorrowBook(user.getUserId(), user.getName());
+//        user.borrowBook(this);
+//        return true;
+//    }
+
+//    public boolean returnBook(User user) {
+//        if (available || borrower == null) return false;
+//        if (borrower.getUserId() != user.getUserId()) return false; // لازم نفس المستخدم
+//        this.available = true;
+//        borrower.returnBook(this);
+//        this.borrower = null;
+//        return true;
+//    }
+
+
+    public void setAvailable(boolean available) {
+        this.available = available;
     }
 
-    public boolean returnBook(User user) {
-        if (available || borrower == null) return false;
-        if (borrower.getUserId() != user.getUserId()) return false; // لازم نفس المستخدم
-        this.available = true;
-        borrower.returnBook(this);
-        this.borrower = null;
-        return true;
+    public void setBorrower(User borrower) {
+        this.borrower = borrower;
     }
 
     public boolean matches(String keyword) {
@@ -61,6 +71,7 @@ public class Book {
                     title, author, year, genre, borrower.getName());
         }
     }
+
 
     @Override
     public boolean equals(Object o) {

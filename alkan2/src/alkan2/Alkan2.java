@@ -32,7 +32,8 @@ public class Alkan2 {
                 System.out.print("Choose an option: ");
                 
                 int choice = Integer.parseInt(scanner.nextLine());
-                
+                BookBorrower bookBorrower = new BookBorrower(3); // max 3 books per user
+                BookRemover bookRemover = new BookRemover();
                 switch (choice) {
                     case 1:
                         System.out.print("Enter keyword or year: ");
@@ -81,7 +82,8 @@ public class Alkan2 {
                             System.out.println("Book not found.");
                             break;
                         }
-                        if (borrowBook.borrow(borrowUser)) {
+
+                        if (bookBorrower.allowBorrow(borrowUser, borrowBook)) {
                             System.out.println("Book borrowed successfully.");
                         } else {
                             System.out.println("Book is already borrowed try another time.");
@@ -103,7 +105,7 @@ public class Alkan2 {
                             System.out.println("Book not found.");
                             break;
                         }
-                        if (returnBook.returnBook(returnUser)) {
+                        if (bookRemover.allowRemove(returnUser, returnBook)) {
                             System.out.println("Book returned successfully.");
                         } else {
                             System.out.println("Return failed. Make sure this user borrowed the book.");

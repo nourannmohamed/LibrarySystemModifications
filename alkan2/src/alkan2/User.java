@@ -13,6 +13,11 @@ public class User {
         this.name = name;
         this.borrowedBooks = new ArrayList<>();
     }
+    public User(){
+        this.userId = -1;
+        this.name = "";
+        this.borrowedBooks = new ArrayList<>();
+    }
 
     public int getUserId() {
         return userId;
