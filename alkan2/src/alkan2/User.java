@@ -31,13 +31,13 @@ public class User {
         return borrowedBooks;
     }
 
-    public void borrowBook(Book book) {
-        borrowedBooks.add(book);
-    }
-
-    public void returnBook(Book book) {
-        borrowedBooks.remove(book);
-    }
+//    public void borrowBook(Book book) {
+//        borrowedBooks.add(book);
+//    }
+//
+//    public void returnBook(Book book) {
+//        borrowedBooks.remove(book);
+//    }
 
     @Override
     public String toString() {

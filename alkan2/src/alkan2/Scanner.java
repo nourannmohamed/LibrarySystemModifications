@@ -9,7 +9,7 @@ package alkan2;
  *
  * @author ahmed
  */
-class scanner {
+class Scanner {
 
     static String nextLine() {
         throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
